@@ -89,8 +89,8 @@ services:
       REDIS_PORT: 6379
       REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_dev_password}
 
-      # JWT configuration
-      JWT_SECRET: ${JWT_SECRET:-Zml2dWNzYXMtZGV2LXNlY3JldC1rZXktZm9yLWxvY2FsLWRvY2tlci1kZXZlbG9wbWVudA==}
+      # JWT configuration (required: set a unique value in .env)
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set; copy .env.example to .env and provide a unique value}
       JWT_ACCESS_TOKEN_EXPIRATION: 3600000
       JWT_REFRESH_TOKEN_EXPIRATION: 604800000
 
