@@ -30,19 +30,21 @@ live in the `spoof-detector` submodule; the Biometric Processor only imports and
 
 ## Deployment split
 
-Static sites live on Hostinger; the API, hosted login and these docs run in Docker behind
-Traefik. `api.fivucsas.com` has path-specific behavior by design.
+Landing, bys-demo and links run as nginx containers on the Hetzner box behind Traefik,
+deployed by GitHub Actions; the dashboard and amispoof static site stay on Hostinger. The
+API, hosted login and these docs also run in Docker behind Traefik. `api.fivucsas.com` has
+path-specific behavior by design.
 
 ```mermaid
 flowchart TB
     subgraph HOST["Hostinger (static)"]
-        L["fivucsas.com landing"]
         APP["app.fivucsas.com dashboard"]
-        DEMO["demo.fivucsas.com"]
-        LINKS["links.fivucsas.com"]
         AMI["amispoof.fivucsas.com"]
     end
     subgraph DOCK["Docker · Traefik (Hetzner CX43)"]
+        L["fivucsas.com landing"]
+        DEMO["demo.fivucsas.com"]
+        LINKS["links.fivucsas.com"]
         API["api.fivucsas.com<br/>/ → 401 · swagger/actuator → admin-IP · OIDC discovery → 200"]
         VER["verify.fivucsas.com (hosted login)"]
         DOCS["docs.fivucsas.com (this book)"]

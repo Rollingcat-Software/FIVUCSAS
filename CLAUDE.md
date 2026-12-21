@@ -70,8 +70,12 @@ docker compose -f docker-compose.prod.yml --env-file .env.prod up -d identity-co
 cd /opt/projects/fivucsas/web-app && npm run build
 scp -P 65002 -r dist/* u349700627@46.202.158.52:~/domains/app.fivucsas.com/public_html/
 
-# BYS demo deploy
-scp -P 65002 -r /opt/projects/fivucsas/bys-demo/* u349700627@46.202.158.52:~/domains/demo.fivucsas.com/public_html/
+# Landing (fivucsas.com), BYS demo (demo.fivucsas.com) and links (links.fivucsas.com)
+# deploy via GitHub Actions to the Hetzner box as nginx containers behind Traefik.
+# The server folders /opt/projects/fivucsas/{landing-website,links-website,bys-demo}
+# are plain copies, not git clones. Pushing to master runs deploy-{landing,links,bys-demo}-hetzner.yml
+# -> shared deploy-site-hetzner.yml -> scripts/deploy-site-release.sh: new release
+# folder, CURRENT swap, health check, automatic rollback. No SSH or git pull.
 
 # amispoof deploy (TypeScript spoof-detector + webcam tester to amispoof.fivucsas.com)
 # Migrated 2026-05-17 from fivucsas.com/amispoof/ → amispoof.fivucsas.com subdomain.
@@ -83,9 +87,6 @@ scp -P 65002 amispoof/index.html amispoof/app.js u349700627@46.202.158.52:~/doma
 scp -P 65002 amispoof/lib/spoof-detector.js amispoof/lib/spoof-detector.js.map amispoof/lib/spoof-detector-*.js amispoof/lib/spoof-detector-*.js.map u349700627@46.202.158.52:~/domains/amispoof.fivucsas.com/public_html/lib/
 # Models only need to be sent once after the subdomain is created; subsequent deploys can skip these.
 # scp -P 65002 amispoof/models/minifasnet_v2.onnx amispoof/models/face_landmarker.task u349700627@46.202.158.52:~/domains/amispoof.fivucsas.com/public_html/models/
-
-# Deploy links hub (links.fivucsas.com — single static index.html)
-scp -P 65002 /opt/projects/fivucsas/links-website/index.html u349700627@46.202.158.52:~/domains/links.fivucsas.com/public_html/index.html
 
 # Deploy verify.fivucsas.com (hosted login + auth widget — Docker/nginx via Traefik, NOT Hostinger)
 # CRITICAL: build:verify needs VITE_API_BASE_URL. vite.verify.config.ts sets envDir=project root
@@ -153,9 +154,9 @@ FIVUCSAS/                    # Parent repo (submodules)
 ├── web-app/                 # React dashboard → Hostinger
 ├── client-apps/             # Kotlin Multiplatform (Android/iOS/Desktop)
 ├── docs/                    # Architecture docs + plans
-├── bys-demo/                # Demo site (static HTML)
-├── landing-website/         # Landing page → Hostinger
-├── links-website/           # links.fivucsas.com hub (static index.html) → Hostinger
+├── bys-demo/                # BYS demo site → Hetzner nginx (demo.fivucsas.com)
+├── landing-website/         # Landing page → Hetzner nginx (fivucsas.com)
+├── links-website/           # links.fivucsas.com hub → Hetzner nginx
 ├── practice-and-test/       # R&D experiments
 └── scripts/                 # Deploy scripts, setup-twilio.sh
 ```
@@ -293,6 +294,6 @@ Server-side legacy yolda `/enroll` + `/verify` passive liveness'i (UniFace MiniF
 - **Kotlin**: shared/commonMain with expect/actual
 - **Python**: Clean Architecture, Pydantic, async/await
 - No hardcoded secrets — use .env.prod
-- Do NOT dockerize static sites (keep on Hostinger)
+- Static sites: landing-website, links-website and bys-demo run as nginx containers on Hetzner deployed by workflows (`deploy-*-hetzner.yml` → `deploy-site-hetzner.yml` + `scripts/deploy-site-release.sh`); dashboard and amispoof stay on Hostinger
 - Autonomy (2026-05-28): commit/push/merge (incl. PR `--admin`) without per-action approval; spawn concurrent agents for independent stacked tasks. Recommend-first is reserved for significant DESIGN/product choices and destructive/irreversible actions.
 - Always keep related docs up to date (CLAUDE.md, READMEs, deploy runbooks) and commit them with the change.

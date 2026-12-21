@@ -1,17 +1,24 @@
 name: deployer-tests
 
-# Unit tests for the production pull deployer (infra/deployer). GitHub-hosted on
+# Unit tests for the production pull deployer (infra/deployer) and for the
+# static-site release script (scripts/deploy-site-release.sh). GitHub-hosted on
 # purpose: stdlib-only Python plus git, no access to any host.
 on:
   push:
     branches: [master]
     paths:
       - 'infra/deployer/**'
+      - 'scripts/deploy-site-release.sh'
+      - 'scripts/tests/**'
+      - '.github/workflows/deploy-*.yml'
       - '.github/workflows/deployer-tests.yml'
   pull_request:
     branches: [master]
     paths:
       - 'infra/deployer/**'
+      - 'scripts/deploy-site-release.sh'
+      - 'scripts/tests/**'
+      - '.github/workflows/deploy-*.yml'
       - '.github/workflows/deployer-tests.yml'
 
 permissions:
@@ -35,3 +42,25 @@ jobs:
       - name: Validate deployer compose file
         working-directory: infra/deployer
         run: docker compose -f docker-compose.yml config --quiet
+
+  site-deploy:
+    name: site deploy script tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Lint workflows
+        run: actionlint
+      - name: Lint deploy script
+        run: shellcheck scripts/deploy-site-release.sh
+      - name: Run site deploy script tests
+        run: python -m unittest discover -s scripts/tests -v

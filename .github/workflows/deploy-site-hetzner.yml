@@ -1,0 +1,109 @@
+name: Deploy Static Site to Hetzner
+
+# Shared deploy job for the static sites that run as nginx containers on the
+# Hetzner box behind Traefik (landing, links, bys-demo). The server folders are
+# plain copies, not git clones: this workflow ships only the files the image
+# needs into a fresh releases/<id>/ folder and runs scripts/deploy-site-release.sh,
+# which checks the upload, swaps CURRENT, builds, health-checks and puts the
+# previous release back on failure. See landing-website/README.md.
+
+on:
+  workflow_call:
+    inputs:
+      site:
+        description: Site directory name under /opt/projects/fivucsas
+        required: true
+        type: string
+      domain:
+        description: Public host name served by the site
+        required: true
+        type: string
+      files:
+        description: Comma-separated workspace paths to ship (one leading directory is stripped)
+        required: true
+        type: string
+      requires:
+        description: Comma-separated files that must exist inside the release
+        required: false
+        type: string
+        default: ''
+      build_landing:
+        description: Build the landing-website Vite bundle before shipping
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      VPS_HOST:
+        required: true
+      VPS_USER:
+        required: true
+      VPS_SSH_KEY:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy ${{ inputs.domain }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        if: inputs.build_landing
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: landing-website/.nvmrc
+          cache: npm
+          cache-dependency-path: landing-website/package-lock.json
+
+      - name: Build landing bundle
+        if: inputs.build_landing
+        working-directory: landing-website
+        run: |
+          npm ci
+          npm run build
+
+      - name: Set release id
+        id: meta
+        run: echo "release_id=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload release files
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: ${{ inputs.files }}
+          target: /opt/projects/fivucsas/${{ inputs.site }}/releases/${{ steps.meta.outputs.release_id }}
+          strip_components: 1
+
+      - name: Upload deploy script
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          source: scripts/deploy-site-release.sh
+          target: /opt/projects/fivucsas/.deploy
+          strip_components: 1
+
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1
+        timeout-minutes: 10
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          command_timeout: 8m
+          script: |
+            set -euo pipefail
+            bash /opt/projects/fivucsas/.deploy/deploy-site-release.sh \
+              --site-dir /opt/projects/fivucsas/${{ inputs.site }} \
+              --release ${{ steps.meta.outputs.release_id }} \
+              --domain ${{ inputs.domain }} \
+              --require "${{ inputs.requires }}"

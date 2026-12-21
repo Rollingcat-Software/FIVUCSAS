@@ -2,6 +2,25 @@
 
 All notable changes to the FIVUCSAS platform. Dates are in ISO 8601 format. See each submodule's own `CHANGELOG.md` for granular per-repo changes.
 
+## [2026-12-21] Static site deploys without git on the server
+
+- **Landing, links and BYS demo deploys:** `/opt/projects/fivucsas` is a plain copied
+  folder, not a clone, so `deploy-{landing,links,bys-demo}-hetzner.yml` no longer run
+  `git pull`. They call one shared workflow (`deploy-site-hetzner.yml`) that ships only
+  the files the image needs (`dist` for landing, Dockerfile, nginx.conf, .dockerignore,
+  docker-compose.prod.yml, site files) into a fresh `releases/<run-id>-<attempt>/` folder,
+  so a release never inherits old files (e.g. stale hashed assets in `dist/`).
+  `scripts/deploy-site-release.sh` verifies the upload, swaps the `CURRENT` pointer
+  (keeping the previous release), builds and starts with compose, adds the server-local
+  `docker-compose.prod.migrated.yml` via `-f` when present, health-checks the public URL
+  through `127.0.0.1`, and restores the previous release on a failed build, start or
+  health check (rebuilding and restarting it for start/health failures). The first
+  deploy snapshots the old root layout as a legacy release so even it can roll back.
+- **Tests and docs:** `deployer-tests.yml` runs actionlint, shellcheck and the script's
+  dry-run tests (`scripts/tests/`) with fake docker/curl covering the good case, build
+  failure and health failure rollback; deploy docs (landing README, operations,
+  architecture, CLAUDE.md) updated.
+
 ## [2026-11-04] CI-gated pull deployer for production
 
 - **`infra/deployer/`**: a restart-always container on mordecai (runs as uid 1001:983,

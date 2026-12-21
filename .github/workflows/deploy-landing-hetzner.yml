@@ -1,18 +1,21 @@
 name: Deploy Landing to Hetzner
 
-# Replaces deploy-landing.yml (Hostinger rsync; hosting plan cancelled 2026-06).
-# fivucsas.com now runs as an nginx container on the Hetzner box behind Traefik
-# (auto Let's Encrypt TLS). www.fivucsas.com keeps redirecting to the apex via
-# the fivucsas-www-redirect Traefik router. VPS_* secrets already exist in this repo.
-# The build runs on the GitHub runner with the Node version pinned in
-# landing-website/.nvmrc (vite 8 needs Node 20.19+ / 22.12+); only the built
-# dist/ is shipped to the server, which rebuilds the nginx image.
+# fivucsas.com runs as an nginx container on the Hetzner box behind Traefik
+# (auto Let's Encrypt TLS); www.fivucsas.com redirects to the apex via the
+# fivucsas-www-redirect Traefik router. The build runs on the GitHub runner
+# with the Node version pinned in landing-website/.nvmrc (vite 8 needs
+# Node 20.19+ / 22.12+). The shared deploy workflow ships only the files the
+# image needs (dist, Dockerfile, nginx.conf, .dockerignore,
+# docker-compose.prod.yml) into a fresh release folder on the server, which is
+# a plain copy rather than a git clone.
 
 on:
   push:
     branches: [master, main]
     paths:
       - 'landing-website/**'
+      - 'scripts/deploy-site-release.sh'
+      - '.github/workflows/deploy-site-hetzner.yml'
       - '.github/workflows/deploy-landing-hetzner.yml'
   workflow_dispatch:
 
@@ -22,53 +25,11 @@ concurrency:
 
 jobs:
   deploy:
-    name: Deploy fivucsas.com
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: landing-website/.nvmrc
-          cache: npm
-          cache-dependency-path: landing-website/package-lock.json
-
-      - name: Build
-        working-directory: landing-website
-        run: |
-          npm ci
-          npm run build
-
-      - name: Upload dist to server
-        uses: appleboy/scp-action@v0.1.7
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          source: "landing-website/dist/**"
-          target: /opt/projects/fivucsas/landing-website
-          strip_components: 1
-
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1
-        timeout-minutes: 10
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          command_timeout: 8m
-          script: |
-            set -e
-            cd /opt/projects/fivucsas
-            git pull origin master
-            cd landing-website
-            docker compose -f docker-compose.prod.yml up -d --build
-            docker compose -f docker-compose.prod.yml ps
-            for n in $(seq 1 8); do
-              curl -skf -o /dev/null --resolve fivucsas.com:443:127.0.0.1 https://fivucsas.com/ \
-                && { echo "fivucsas.com healthy"; break; }
-              echo "Traefik router not ready yet, retry $n/8..."; sleep 5
-              [ "$n" = 8 ] && { echo "health check FAILED"; exit 1; }
-            done
+    uses: ./.github/workflows/deploy-site-hetzner.yml
+    with:
+      site: landing-website
+      domain: fivucsas.com
+      files: landing-website/Dockerfile,landing-website/nginx.conf,landing-website/.dockerignore,landing-website/docker-compose.prod.yml,landing-website/dist/**
+      requires: dist/index.html
+      build_landing: true
+    secrets: inherit

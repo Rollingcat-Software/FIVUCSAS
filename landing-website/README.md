@@ -21,10 +21,28 @@ npm run dev
 ## Build & Deploy
 
 ```bash
+npm ci
 npm run build
 ```
 
-Output is written to `dist/`. Deploy this folder to your web server.
+Output is written to `dist/`. `fivucsas.com` runs as an nginx container on the Hetzner
+box behind Traefik. Pushing to `master` runs `.github/workflows/deploy-landing-hetzner.yml`,
+which builds `dist/` on the GitHub runner and calls the shared
+`.github/workflows/deploy-site-hetzner.yml` workflow. The server folder
+`/opt/projects/fivucsas/landing-website` is a plain copy, not a git clone: the workflow
+ships only the files the image needs (`dist/`, `Dockerfile`, `nginx.conf`, `.dockerignore`,
+`docker-compose.prod.yml`) into a fresh `releases/<run-id>-<attempt>/` folder, so a release
+never inherits old hashed assets from a previous `dist/`. `scripts/deploy-site-release.sh`
+then checks the upload, swaps `CURRENT` to the new release (the previous release stays on
+disk), builds and starts the container with `docker compose`, applying the server-local
+`docker-compose.prod.migrated.yml` in addition when it exists, and health-checks
+`https://fivucsas.com/` through `127.0.0.1`. On a failed build, start or health check,
+`CURRENT` goes back to the previous release; a failed start or health check also rebuilds
+and restarts it.
+
+The same shared workflow and script deploy `links-website` (`links.fivucsas.com`) and
+`bys-demo` (`demo.fivucsas.com`). The public site stays on its old server until the apex A
+record points at the Hetzner box; until then these deploys only prepare the new container.
 
 ## SEO
 
