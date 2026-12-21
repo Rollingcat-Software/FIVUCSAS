@@ -203,7 +203,7 @@ cd web-app && npx playwright test
 For a detailed overview of the platform architecture, see:
 
 - [Biometric Engine Architecture](https://github.com/Rollingcat-Software/docs/blob/main/02-architecture/BIOMETRIC_ENGINE_ARCHITECTURE.md)
-- [Roadmap](ROADMAP.md)
+- [Issues and milestones](https://github.com/Rollingcat-Software/FIVUCSAS/issues) and [Roadmap to 10/10](https://github.com/Rollingcat-Software/docs/blob/main/plans/ROADMAP_TO_10.md)
 
 ## Questions?
 
