@@ -12,7 +12,8 @@ def _alive(pid):
     try:
         with open(f"/proc/{pid}/stat") as fh:
             return fh.read().rsplit(")", 1)[1].split()[0] not in ("Z", "X")
-    except FileNotFoundError:
+    except (FileNotFoundError, ProcessLookupError):
+        # The pid can disappear between open() and read() on /proc.
         return False
 
 
