@@ -32,13 +32,16 @@ which builds `dist/` on the GitHub runner and calls the shared
 `/opt/projects/fivucsas/landing-website` is a plain copy, not a git clone: the workflow
 ships only the files the image needs (`dist/`, `Dockerfile`, `nginx.conf`, `.dockerignore`,
 `docker-compose.prod.yml`) into a fresh `releases/<run-id>-<attempt>/` folder, so a release
-never inherits old hashed assets from a previous `dist/`. `scripts/deploy-site-release.sh`
-then checks the upload, swaps `CURRENT` to the new release (the previous release stays on
-disk), builds and starts the container with `docker compose`, applying the server-local
-`docker-compose.prod.migrated.yml` in addition when it exists, and health-checks
-`https://fivucsas.com/` through `127.0.0.1`. On a failed build, start or health check,
-`CURRENT` goes back to the previous release; a failed start or health check also rebuilds
-and restarts it.
+never inherits old hashed assets from a previous `dist/`. Each site/.deploy release gets its
+own copy of `scripts/deploy-site-release.sh`; it takes a per-site lock, checks the upload,
+writes a release marker into the index page, builds and starts the container with
+`docker compose -p <fixed project>` (the server-local `docker-compose.prod.migrated.yml` is
+applied in addition when it exists), and health-checks `https://fivucsas.com/` through
+`127.0.0.1` for HTTP 200 and that marker. `CURRENT` points at the new release only after the
+health check passes; a failed build leaves it untouched, and a failed start or health check
+rebuilds, restarts and health-checks the previous release. Signals roll back cleanly. The
+three newest releases are kept and older ones under `releases/` are pruned. Workflow
+concurrency never cancels a running deploy.
 
 The same shared workflow and script deploy `links-website` (`links.fivucsas.com`) and
 `bys-demo` (`demo.fivucsas.com`). The public site stays on its old server until the apex A

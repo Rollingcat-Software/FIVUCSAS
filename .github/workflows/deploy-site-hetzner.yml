@@ -3,9 +3,10 @@ name: Deploy Static Site to Hetzner
 # Shared deploy job for the static sites that run as nginx containers on the
 # Hetzner box behind Traefik (landing, links, bys-demo). The server folders are
 # plain copies, not git clones: this workflow ships only the files the image
-# needs into a fresh releases/<id>/ folder and runs scripts/deploy-site-release.sh,
-# which checks the upload, swaps CURRENT, builds, health-checks and puts the
-# previous release back on failure. See landing-website/README.md.
+# needs into a fresh releases/<id>/ folder and runs its per-site/per-release copy
+# of scripts/deploy-site-release.sh, which locks the site, builds, health-checks
+# HTTP 200 plus a release marker and only then moves CURRENT, putting the previous
+# release back on failure. See landing-website/README.md.
 
 on:
   workflow_call:
@@ -27,6 +28,14 @@ on:
         required: false
         type: string
         default: ''
+      project:
+        description: Fixed docker compose project name (today's directory default)
+        required: true
+        type: string
+      index:
+        description: Served index page inside the release where the health marker is written
+        required: true
+        type: string
       build_landing:
         description: Build the landing-website Vite bundle before shipping
         required: false
@@ -89,21 +98,31 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           source: scripts/deploy-site-release.sh
-          target: /opt/projects/fivucsas/.deploy
+          target: /opt/projects/fivucsas/${{ inputs.site }}/.deploy/${{ steps.meta.outputs.release_id }}
           strip_components: 1
 
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1
         timeout-minutes: 10
+        env:
+          SITE: ${{ inputs.site }}
+          RELEASE_ID: ${{ steps.meta.outputs.release_id }}
+          DOMAIN: ${{ inputs.domain }}
+          PROJECT: ${{ inputs.project }}
+          INDEX: ${{ inputs.index }}
+          REQUIRES: ${{ inputs.requires }}
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           command_timeout: 8m
+          envs: SITE,RELEASE_ID,DOMAIN,PROJECT,INDEX,REQUIRES
           script: |
             set -euo pipefail
-            bash /opt/projects/fivucsas/.deploy/deploy-site-release.sh \
-              --site-dir /opt/projects/fivucsas/${{ inputs.site }} \
-              --release ${{ steps.meta.outputs.release_id }} \
-              --domain ${{ inputs.domain }} \
-              --require "${{ inputs.requires }}"
+            bash "/opt/projects/fivucsas/$SITE/.deploy/$RELEASE_ID/deploy-site-release.sh" \
+              --site-dir "/opt/projects/fivucsas/$SITE" \
+              --release "$RELEASE_ID" \
+              --domain "$DOMAIN" \
+              --project "$PROJECT" \
+              --index "$INDEX" \
+              --require "$REQUIRES"

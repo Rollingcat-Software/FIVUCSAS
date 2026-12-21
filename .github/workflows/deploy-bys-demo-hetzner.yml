@@ -18,14 +18,16 @@ on:
 
 concurrency:
   group: deploy-fivucsas-bys-demo
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     uses: ./.github/workflows/deploy-site-hetzner.yml
     with:
       site: bys-demo
+      project: bys-demo
       domain: demo.fivucsas.com
       files: bys-demo/Dockerfile,bys-demo/nginx.conf,bys-demo/.dockerignore,bys-demo/docker-compose.prod.yml,bys-demo/index.html,bys-demo/dashboard.html,bys-demo/callback.html,bys-demo/styles.css,bys-demo/robots.txt,bys-demo/sitemap.xml,bys-demo/.htaccess
+      index: index.html
       requires: index.html
     secrets: inherit

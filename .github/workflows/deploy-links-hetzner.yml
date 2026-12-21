@@ -18,14 +18,16 @@ on:
 
 concurrency:
   group: deploy-fivucsas-links
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
     uses: ./.github/workflows/deploy-site-hetzner.yml
     with:
       site: links-website
+      project: links-website
       domain: links.fivucsas.com
       files: links-website/Dockerfile,links-website/nginx.conf,links-website/.dockerignore,links-website/docker-compose.prod.yml,links-website/index.html,links-website/qr-links.png,links-website/qr-links.svg
+      index: index.html
       requires: index.html
     secrets: inherit

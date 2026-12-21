@@ -28,12 +28,16 @@
 The Hetzner folders `/opt/projects/fivucsas/{landing-website,links-website,bys-demo}` are
 plain copies, not git clones. Pushing to `master` (including merging a PR) or running the
 workflow by hand uploads only the files the image needs into a fresh
-`releases/<run-id>-<attempt>/` folder; `scripts/deploy-site-release.sh` checks them, swaps
-the `CURRENT` pointer (the previous release stays on disk), builds and starts the container,
-applies the server-local `docker-compose.prod.migrated.yml` in addition when it exists, and
-health-checks the public URL through `127.0.0.1`. A failed build restores `CURRENT`; a
-failed start or health check also rebuilds and restarts the previous release. To roll back
-by hand, point `CURRENT` at an older `releases/<id>` and rebuild/start from that release.
+`releases/<run-id>-<attempt>/` folder and its own copy of `scripts/deploy-site-release.sh`
+under `.deploy/<release-id>/`. The script takes a per-site lock, checks the upload, writes a
+release marker into the index page, builds and starts the container with the fixed compose
+project name, applies the server-local `docker-compose.prod.migrated.yml` in addition when
+it exists, and health-checks the public URL through `127.0.0.1` for HTTP 200 and that
+marker. `CURRENT` is moved to the new release only after the health check passes; a failed
+start or health check rebuilds, restarts and health-checks the previous release, and signals
+leave the previous release cleanly in place. The three newest releases are kept and older
+ones under `releases/` are pruned. To roll back by hand, point `CURRENT` at an older
+`releases/<id>` and rebuild/start from that release.
 
 ## Rolling back
 

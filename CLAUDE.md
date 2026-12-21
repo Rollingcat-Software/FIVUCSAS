@@ -75,7 +75,8 @@ scp -P 65002 -r dist/* u349700627@46.202.158.52:~/domains/app.fivucsas.com/publi
 # The server folders /opt/projects/fivucsas/{landing-website,links-website,bys-demo}
 # are plain copies, not git clones. Pushing to master runs deploy-{landing,links,bys-demo}-hetzner.yml
 # -> shared deploy-site-hetzner.yml -> scripts/deploy-site-release.sh: new release
-# folder, CURRENT swap, health check, automatic rollback. No SSH or git pull.
+# folder, per-site lock, build + marker health check, CURRENT only after healthy,
+# automatic rollback and pruning. No SSH or git pull.
 
 # amispoof deploy (TypeScript spoof-detector + webcam tester to amispoof.fivucsas.com)
 # Migrated 2026-05-17 from fivucsas.com/amispoof/ → amispoof.fivucsas.com subdomain.
