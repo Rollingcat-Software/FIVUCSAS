@@ -9,34 +9,41 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://verify.fivucsas.com https://app.fivucsas.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.fivucsas.com https://verify.fivucsas.com; frame-src https://verify.fivucsas.com; base-uri 'self'; form-action 'self' https://verify.fivucsas.com;">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marmara BYS - Authentication | FIVUCSAS Demo</title>
+    <title>DEMO: Örnek Üniversitesi (uydurma) | Giriş sonucu</title>
     <meta name="description" content="FIVUCSAS biyometrik kimlik doğrulama işlemi sonucu. OAuth callback sayfası.">
-    <meta property="og:title" content="Marmara BYS Kimlik Doğrulama - FIVUCSAS Demo">
+    <meta property="og:title" content="DEMO: Örnek Üniversitesi (uydurma) | Giriş sonucu">
     <meta property="og:description" content="FIVUCSAS biyometrik kimlik doğrulama işlemi sonucu.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://demo.fivucsas.com/callback.html">
     <meta property="og:site_name" content="FIVUCSAS">
     <meta property="og:image" content="https://fivucsas.com/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Marmara BYS Kimlik Doğrulama - FIVUCSAS Demo">
+    <meta name="twitter:title" content="DEMO: Örnek Üniversitesi (uydurma) | Giriş sonucu">
     <meta name="twitter:description" content="FIVUCSAS biyometrik kimlik doğrulama işlemi sonucu.">
     <meta name="twitter:image" content="https://fivucsas.com/og-image.png">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261222">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23003D72'/><text x='16' y='22' text-anchor='middle' fill='%23ffffff' font-size='18' font-weight='900' font-family='Georgia,serif'>M</text></svg>">
-    <meta name="theme-color" content="#003D72">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="emblem.svg">
+    <meta name="theme-color" content="#0f766e">
 </head>
 <body>
+<!-- Demo banner: always visible, cannot be closed. Keep it identical on every page. -->
+<div class="demo-banner" role="note">
+    <svg class="demo-banner-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4.5M12 17.2v.01"/></svg>
+    <strong class="demo-banner-tag">DEMO</strong>
+    <p class="demo-banner-text"><span data-tr><b>Bu üniversite gerçek değil, uydurmadır.</b> Buraya gerçek öğrenci numaranızı veya şifrenizi yazmayın.</span><span data-en><b>This university is invented, it does not exist.</b> Do not type a real student number or password here.</span></p>
+</div>
+
 <!-- Navbar -->
 <nav class="navbar">
     <a href="index.html" class="navbar-brand">
-        <div class="navbar-logo">M</div>
+        <img class="navbar-logo" src="emblem.svg" alt="" width="40" height="40">
         <div>
-            <div class="navbar-title">Marmara Üniversitesi</div>
-            <div class="navbar-subtitle"><span data-tr>Bilgi Yönetim Sistemi</span><span data-en>Information Management System</span></div>
+            <div class="navbar-title"><span data-tr>Örnek Üniversitesi</span><span data-en>Example University</span></div>
+            <div class="navbar-subtitle"><span data-tr>Öğrenci Portalı</span><span data-en>Student Portal</span></div>
         </div>
     </a>
 </nav>

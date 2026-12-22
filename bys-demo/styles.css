@@ -1,28 +1,22 @@
 /* ══════════════════════════════════════════════════════════════════════════
- *  Marmara BYS Demo — v3 redesign (navy rebrand)
- *  ── Marmara corporate color is NAVY (Pantone 541 C ≈ #003D72); RED is forbidden
- *     by the official brand guide. Logotype = Libre Baskerville (serif).
- *  ── Preserves all class hooks used by the FIVUCSAS integration JS.
- *     The --mu-red* tokens are KEPT AS ALIASES of the navy palette so any legacy
- *     reference resolves to navy (single source of truth = the --mu-navy* tokens).
+ *  FIVUCSAS sign-in demo: Örnek Üniversitesi (an invented university)
+ *  ── The --uni-* tokens are the single source of the demo's own palette
+ *     (green, coral, cream). Do not borrow the look of a real institution.
+ *  ── Class hooks used by the FIVUCSAS integration JS are preserved.
  * ══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-    /* Marmara identity — NAVY (Pantone 541 C). Single source of truth. */
-    --mu-navy:        #003D72;
-    --mu-navy-dark:   #002b52;
-    --mu-navy-mid:    #0a4c87;
-    --mu-navy-light:  #1c6bb0;
-    --mu-navy-soft:   #eaf0f7;
-    --mu-navy-glow:   rgba(0, 61, 114, 0.14);
+    --uni:            #0f766e;
+    --uni-dark:       #0b4f4a;
+    --uni-darker:     #083b37;
+    --uni-mid:        #17a093;
+    --uni-soft:       #e3f4f1;
+    --uni-accent:     #e4572e;
 
-    /* Legacy aliases → navy (every old --mu-red* hook now resolves to navy) */
-    --mu-red:         var(--mu-navy);
-    --mu-red-dark:    var(--mu-navy-dark);
-    --mu-red-mid:     var(--mu-navy-mid);
-    --mu-red-light:   var(--mu-navy-light);
-    --mu-red-soft:    var(--mu-navy-soft);
-    --mu-red-glow:    var(--mu-navy-glow);
+    /* Demo banner. The height is fixed on wide screens so sticky bars can sit below it. */
+    --demo-bg:        #ffd21f;
+    --demo-ink:       #221a00;
+    --demo-banner-h:  64px;
 
     /* FIVUCSAS accent */
     --fv-primary:     #6366f1;
@@ -31,14 +25,9 @@
     --fv-secondary:   #8b5cf6;
     --fv-glow:        rgba(99, 102, 241, 0.25);
 
-    /* e-Devlet (disabled chip) */
-    --edevlet-teal:   #00838f;
-    --edevlet-teal-dk:#006064;
-
     /* Surfaces + ink */
-    --mu-white:       #ffffff;
-    --bg:             #f4f5f9;
-    --bg-sub:         #ebedf4;
+    --bg:             #fdf8f0;
+    --bg-sub:         #f6eee1;
     --bg-white:       #ffffff;
     --card-bg:        #ffffff;
 
@@ -57,8 +46,8 @@
     --danger:         #dc2626;
     --danger-soft:    #fee2e2;
 
-    --util-bar-bg:    var(--mu-navy-dark);
-    --nav-bg:         var(--mu-navy);
+    --util-bar-bg:    var(--uni-dark);
+    --nav-bg:         var(--uni);
     --header-bg:      #ffffff;
 
     --shadow-xs:      0 1px 2px 0 rgba(15, 23, 42, 0.05);
@@ -66,7 +55,7 @@
     --shadow-md:      0 4px 6px -1px rgba(15, 23, 42, 0.10), 0 2px 4px -2px rgba(15, 23, 42, 0.06);
     --shadow-lg:      0 16px 32px -8px rgba(15, 23, 42, 0.14), 0 8px 16px -6px rgba(15, 23, 42, 0.08);
     --shadow-xl:      0 24px 48px -12px rgba(15, 23, 42, 0.22);
-    --shadow-brand:   0 10px 28px -10px rgba(0, 61, 114, 0.45);
+    --shadow-brand:   0 10px 28px -10px rgba(15, 118, 110, 0.45);
     --shadow-fv:      0 12px 32px -8px rgba(99, 102, 241, 0.45);
 
     --radius-sm:      6px;
@@ -77,11 +66,10 @@
 
     --ease:           cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* Marmara logotype font (official brand guide = Libre Baskerville, serif) */
-    --font-logotype:  'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    --font-logotype:  'Nunito', 'Inter', 'Segoe UI', sans-serif;
 }
 
-/* ───────── Brand logotype (Libre Baskerville, per Marmara brand guide) ───────── */
+/* ───────── Brand logotype ───────── */
 .header-brand-title,
 .bys-title,
 .navbar-title,
@@ -113,9 +101,37 @@ body {
     line-height: 1.5;
 }
 
-::selection { background: rgba(0, 61, 114, 0.18); color: var(--text); }
+::selection { background: rgba(15, 118, 110, 0.18); color: var(--text); }
 
 a { color: inherit; text-decoration: none; }
+
+/* ───────── Demo banner (every page, always visible, no close button) ───────── */
+.demo-banner {
+    position: sticky;
+    top: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: var(--demo-banner-h);
+    padding: 0 24px;
+    background: var(--demo-bg);
+    color: var(--demo-ink);
+    border-bottom: 3px solid var(--demo-ink);
+}
+.demo-banner-icon { width: 34px; height: 34px; flex-shrink: 0; }
+.demo-banner-tag {
+    flex-shrink: 0;
+    padding: 4px 12px;
+    border-radius: 7px;
+    background: var(--demo-ink);
+    color: var(--demo-bg);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+.demo-banner-text { font-size: 0.98rem; line-height: 1.3; font-weight: 500; }
 
 /* ───────── Utility Bar (top slim strip) ───────── */
 .utility-bar {
@@ -148,7 +164,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ───────── Main Header ───────── */
 .main-header {
-    background: linear-gradient(135deg, var(--mu-red) 0%, var(--mu-red-dark) 100%);
+    background: linear-gradient(135deg, var(--uni) 0%, var(--uni-dark) 100%);
     color: #fff;
     position: relative;
     overflow: hidden;
@@ -178,8 +194,9 @@ a { color: inherit; text-decoration: none; }
     gap: 16px;
     color: #fff;
 }
-.mu-crest-sm {
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
+.uni-emblem-sm {
+    border-radius: 13px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     flex-shrink: 0;
 }
 .header-brand-text { min-width: 0; }
@@ -212,13 +229,13 @@ a { color: inherit; text-decoration: none; }
     font-weight: 500;
 }
 
-/* ───────── BYS Navbar ───────── */
+/* ───────── Portal navbar ───────── */
 .bys-navbar {
     background: var(--nav-bg);
-    border-bottom: 3px solid var(--mu-red-dark);
-    box-shadow: 0 4px 12px rgba(0, 61, 114, 0.14);
+    border-bottom: 3px solid var(--uni-dark);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.14);
     position: sticky;
-    top: 0;
+    top: var(--demo-banner-h);
     z-index: 50;
 }
 .bys-navbar-inner {
@@ -290,15 +307,15 @@ a { color: inherit; text-decoration: none; }
     font-weight: 500;
 }
 .bys-dropdown li a:hover {
-    background: var(--mu-red-soft);
-    color: var(--mu-red-dark);
+    background: var(--uni-soft);
+    color: var(--uni-dark);
 }
 
 /* ═══════════ LOGIN PAGE ═══════════ */
 .login-page {
     background:
-        radial-gradient(1200px 500px at 50% -10%, rgba(0, 61, 114, 0.08), transparent 60%),
-        linear-gradient(180deg, #f4f5f9 0%, #ebedf4 100%);
+        radial-gradient(1200px 500px at 50% -10%, rgba(15, 118, 110, 0.08), transparent 60%),
+        linear-gradient(180deg, #fdf8f0 0%, #f6eee1 100%);
 }
 
 .login-main {
@@ -316,12 +333,12 @@ a { color: inherit; text-decoration: none; }
     text-align: center;
     margin-bottom: 28px;
 }
-.mu-crest {
+.uni-emblem {
     display: inline-block;
     margin-bottom: 16px;
-    animation: crest-in .7s var(--ease);
+    animation: emblem-in .7s var(--ease);
 }
-@keyframes crest-in {
+@keyframes emblem-in {
     from { opacity: 0; transform: scale(.9) translateY(-8px); }
     to   { opacity: 1; transform: scale(1) translateY(0); }
 }
@@ -353,7 +370,7 @@ a { color: inherit; text-decoration: none; }
     position: absolute;
     inset: 0 0 auto 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--mu-red) 0%, var(--mu-red-mid) 50%, var(--mu-red) 100%);
+    background: linear-gradient(90deg, var(--uni) 0%, var(--uni-mid) 50%, var(--uni) 100%);
     opacity: 0.85;
 }
 
@@ -364,243 +381,30 @@ a { color: inherit; text-decoration: none; }
     letter-spacing: -0.015em;
     margin-bottom: 16px;
 }
-.field-hint {
-    font-size: 0.74rem;
-    color: var(--text-muted);
-    margin-top: 1px;
-    line-height: 1.35;
-}
 
-.login-form { display: flex; flex-direction: column; gap: 16px; }
-.form-group { display: flex; flex-direction: column; gap: 7px; }
-.form-group label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text);
-    letter-spacing: 0.002em;
+/* What the demo does, in three pictures */
+.demo-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
 }
-.input-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-.input-icon {
-    position: absolute;
-    left: 14px;
-    color: var(--text-muted);
-    pointer-events: none;
-    transition: color .2s;
-}
-.input-wrapper input {
-    width: 100%;
-    padding: 12px 14px 12px 44px;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    font-size: 0.94rem;
-    font-family: inherit;
-    color: var(--text);
-    background: var(--bg-white);
-    transition: all .18s var(--ease);
-}
-.input-wrapper input:hover { border-color: var(--text-muted); }
-.input-wrapper input:focus {
-    outline: none;
-    border-color: var(--mu-red);
-    box-shadow: 0 0 0 3px rgba(0, 61, 114, 0.12);
-}
-.input-wrapper input:focus + .input-icon,
-.input-wrapper:focus-within .input-icon { color: var(--mu-red); }
-
-/* CAPTCHA */
-.captcha-area {
+.demo-steps li {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 8px;
-    margin-top: 4px;
-}
-.captcha-area > label {
-    font-size: 0.82rem;
+    padding: 14px 8px;
+    border-radius: var(--radius);
+    background: var(--uni-soft);
+    color: var(--uni-dark);
+    font-size: 0.8rem;
     font-weight: 600;
-    color: var(--text);
+    line-height: 1.3;
+    text-align: center;
 }
-.captcha-row {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-.captcha-image {
-    background: var(--bg-sub);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 4px;
-    line-height: 0;
-}
-.captcha-refresh {
-    width: 38px;
-    height: 38px;
-    border: 1.5px solid var(--border);
-    background: var(--bg-white);
-    color: var(--text-light);
-    border-radius: var(--radius);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all .18s;
-}
-.captcha-refresh:hover {
-    border-color: var(--mu-red);
-    color: var(--mu-red);
-    background: var(--mu-red-soft);
-}
-.captcha-input {
-    flex: 1;
-    min-width: 120px;
-    padding: 10px 14px;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius);
-    font-family: 'JetBrains Mono', 'Courier New', monospace;
-    font-size: 0.92rem;
-    letter-spacing: 0.05em;
-    background: var(--bg-white);
-}
-.captcha-input:focus {
-    outline: none;
-    border-color: var(--mu-red);
-    box-shadow: 0 0 0 3px rgba(0, 61, 114, 0.12);
-}
-
-/* Primary (disabled) login button */
-.btn-giris {
-    margin-top: 6px;
-    padding: 13px 18px;
-    background: linear-gradient(135deg, var(--mu-red) 0%, var(--mu-red-dark) 100%);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius);
-    font-size: 0.95rem;
-    font-weight: 700;
-    font-family: inherit;
-    letter-spacing: 0.01em;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    cursor: pointer;
-    transition: all .18s var(--ease);
-    box-shadow: var(--shadow-brand);
-}
-.btn-giris:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 14px 32px -10px rgba(0, 61, 114, 0.55); }
-.btn-giris:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-    filter: grayscale(0.4);
-    box-shadow: none;
-}
-
-/* Help links */
-.help-links {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 16px;
-    font-size: 0.82rem;
-}
-.help-links a {
-    color: var(--text-light);
-    padding: 4px 8px;
-    border-radius: 6px;
-    transition: all .15s;
-}
-.help-links a:hover { color: var(--mu-red); background: var(--mu-red-soft); }
-.link-dot { color: var(--text-muted); }
-
-/* Divider */
-.login-divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 20px 0 16px;
-    color: var(--text-muted);
-    font-size: 0.78rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-}
-.login-divider::before,
-.login-divider::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border-light);
-}
-
-/* e-Devlet button (enabled primary — mirrors the real bys.marmara login) */
-.btn-edevlet {
-    width: 100%;
-    padding: 13px 18px;
-    background: linear-gradient(135deg, var(--edevlet-teal) 0%, var(--edevlet-teal-dk) 100%);
-    color: #fff;
-    border: 1.5px solid var(--edevlet-teal-dk);
-    border-radius: var(--radius);
-    font-size: 0.94rem;
-    font-weight: 700;
-    font-family: inherit;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    cursor: pointer;
-    position: relative;
-    box-shadow: 0 8px 22px -10px rgba(0, 131, 143, 0.55);
-    transition: all .18s var(--ease);
-}
-.btn-edevlet:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 12px 28px -10px rgba(0, 131, 143, 0.65);
-}
-.btn-edevlet .edevlet-logo {
-    flex-shrink: 0;
-    width: 22px;
-    height: 22px;
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.18);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 0.72rem;
-    letter-spacing: -0.02em;
-}
-
-/* App-store badges */
-.app-badges {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin: 16px 0 4px;
-    flex-wrap: wrap;
-}
-.app-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    background: #111;
-    color: #fff;
-    border-radius: 9px;
-    font-size: 0.72rem;
-    line-height: 1.1;
-    cursor: pointer;
-    transition: all .18s var(--ease);
-    border: 1px solid #1f2937;
-}
-.app-badge:hover { transform: translateY(-1px); background: #000; }
-.app-badge svg { flex-shrink: 0; }
-.app-badge .app-badge-top { font-size: 0.6rem; opacity: 0.8; text-transform: none; letter-spacing: 0.01em; }
-.app-badge .app-badge-main { font-size: 0.84rem; font-weight: 700; }
+.demo-steps svg { width: 30px; height: 30px; color: var(--uni-accent); }
 
 /* ★ FIVUCSAS primary CTA ★ */
 .fivucsas-login-btn {
@@ -697,47 +501,6 @@ a { color: inherit; text-decoration: none; }
     text-decoration-color: var(--fv-primary);
 }
 
-/* Demo chip — tasteful, non-removable, unobtrusive corner pill.
-   Replaces the old full-width yellow warning block; the page now reads as a
-   real portal at a glance while staying honestly labeled as a demonstration. */
-.demo-chip {
-    position: fixed;
-    /* Left corner: the shared <fivucsas-launcher> FAB owns bottom-right (right:16/
-       bottom:16 at a near-max z-index) and was covering this chip. */
-    left: 16px;
-    right: auto;
-    bottom: 16px;
-    z-index: 200;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 13px;
-    background: rgba(15, 23, 42, 0.92);
-    color: #fff;
-    border-radius: 100px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    box-shadow: var(--shadow-lg);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(6px);
-    text-decoration: none;
-    transition: all .18s var(--ease);
-}
-.demo-chip:hover { background: rgba(15, 23, 42, 0.98); transform: translateY(-1px); color: #fff; }
-.demo-chip .demo-chip-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--warning);
-    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25);
-}
-.demo-chip .demo-chip-label { text-transform: uppercase; }
-.demo-chip .demo-chip-sub { font-weight: 500; opacity: 0.78; letter-spacing: 0.01em; }
-@media (max-width: 480px) {
-    .demo-chip .demo-chip-sub { display: none; }
-}
-
 /* ═══════════ DASHBOARD ═══════════ */
 .navbar {
     background: #fff;
@@ -748,7 +511,7 @@ a { color: inherit; text-decoration: none; }
     justify-content: space-between;
     align-items: center;
     position: sticky;
-    top: 0;
+    top: var(--demo-banner-h);
     z-index: 50;
 }
 .navbar-brand {
@@ -760,15 +523,8 @@ a { color: inherit; text-decoration: none; }
 .navbar-logo {
     width: 40px;
     height: 40px;
-    background: linear-gradient(135deg, var(--mu-navy) 0%, var(--mu-navy-dark) 100%);
-    color: #fff;
     border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-logotype);
-    font-weight: 700;
-    font-size: 1.35rem;
+    flex-shrink: 0;
     box-shadow: var(--shadow-brand);
 }
 .navbar-title {
@@ -866,7 +622,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Welcome banner */
 .dashboard-welcome {
-    background: linear-gradient(135deg, var(--mu-navy) 0%, var(--mu-navy-dark) 60%, #001b38 100%);
+    background: linear-gradient(135deg, var(--uni) 0%, var(--uni-dark) 60%, var(--uni-darker) 100%);
     color: #fff;
     padding: 28px 32px;
     border-radius: var(--radius-lg);
@@ -945,7 +701,7 @@ a { color: inherit; text-decoration: none; }
     position: absolute;
     inset: 0 0 auto 0;
     height: 3px;
-    background: linear-gradient(90deg, var(--mu-red), var(--mu-red-mid));
+    background: linear-gradient(90deg, var(--uni), var(--uni-mid));
     opacity: 0.8;
     border-radius: var(--radius-md) var(--radius-md) 0 0;
 }
@@ -1057,7 +813,7 @@ tbody tr { transition: background .15s; }
 .schedule-item:last-child { border-bottom: none; }
 .schedule-time {
     font-weight: 700;
-    color: var(--mu-red);
+    color: var(--uni);
     font-size: 0.84rem;
     min-width: 105px;
     font-variant-numeric: tabular-nums;
@@ -1094,17 +850,17 @@ tbody tr { transition: background .15s; }
 .dash-shell {
     display: grid;
     grid-template-columns: 256px 1fr;
-    min-height: calc(100vh - 65px);
+    min-height: calc(100vh - 65px - var(--demo-banner-h));
     align-items: start;
 }
 .dash-sidebar {
-    background: linear-gradient(180deg, var(--mu-navy) 0%, var(--mu-navy-dark) 100%);
+    background: linear-gradient(180deg, var(--uni) 0%, var(--uni-dark) 100%);
     color: rgba(255, 255, 255, 0.85);
     padding: 20px 14px 28px;
     position: sticky;
-    top: 65px;
+    top: calc(65px + var(--demo-banner-h));
     align-self: start;
-    height: calc(100vh - 65px);
+    height: calc(100vh - 65px - var(--demo-banner-h));
     overflow-y: auto;
 }
 .dash-sidebar-section {
@@ -1156,7 +912,7 @@ tbody tr { transition: background .15s; }
     width: 92px;
     height: 92px;
     border-radius: 14px;
-    background: linear-gradient(135deg, var(--mu-navy-mid), var(--mu-navy));
+    background: linear-gradient(135deg, var(--uni-mid), var(--uni));
     color: #fff;
     display: flex;
     align-items: center;
@@ -1207,11 +963,11 @@ tbody tr { transition: background .15s; }
     transition: all .16s var(--ease);
 }
 .quick-action:hover {
-    border-color: var(--mu-navy);
-    background: var(--mu-navy-soft);
-    color: var(--mu-navy-dark);
+    border-color: var(--uni);
+    background: var(--uni-soft);
+    color: var(--uni-dark);
 }
-.quick-action svg { color: var(--mu-navy); flex-shrink: 0; }
+.quick-action svg { color: var(--uni); flex-shrink: 0; }
 
 /* Fee / harç status pill */
 .fee-ok {
@@ -1229,7 +985,11 @@ tbody tr { transition: background .15s; }
 .fee-ok .fee-ok-sub { font-size: 0.8rem; color: #15803d; margin-top: 2px; }
 
 @media (max-width: 980px) {
-    .dash-shell { grid-template-columns: 1fr; }
+    /* The banner grows with its text here, so it is the only bar that sticks. */
+    .demo-banner { height: auto; min-height: var(--demo-banner-h); padding: 10px 16px; }
+    .bys-navbar, .navbar { position: relative; top: auto; }
+    /* minmax(0, …): the menu may not widen the page, or the demo banner would not span it. */
+    .dash-shell { grid-template-columns: minmax(0, 1fr); }
     .dash-sidebar {
         position: static;
         height: auto;
@@ -1248,14 +1008,14 @@ tbody tr { transition: background .15s; }
 
 /* ═══════════ CALLBACK PAGE ═══════════ */
 .callback-container {
-    min-height: calc(100vh - 80px);
+    min-height: calc(100vh - 80px - var(--demo-banner-h));
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 32px 24px;
     background:
         radial-gradient(900px 400px at 50% 30%, rgba(99, 102, 241, 0.08), transparent 60%),
-        linear-gradient(180deg, #f4f5f9 0%, #ebedf4 100%);
+        linear-gradient(180deg, #fdf8f0 0%, #f6eee1 100%);
 }
 .callback-card {
     max-width: 560px;
@@ -1346,7 +1106,7 @@ tbody tr { transition: background .15s; }
     flex-wrap: wrap;
     margin-bottom: 8px;
 }
-.footer-links a:hover { color: var(--mu-red); }
+.footer-links a:hover { color: var(--uni); }
 .footer-links span { color: var(--border); }
 .footer-demo-note { margin-top: 6px; font-size: 0.76rem; color: var(--text-muted); }
 .footer-demo-note a { color: var(--fv-primary); font-weight: 600; }
@@ -1384,6 +1144,13 @@ tbody tr { transition: background .15s; }
     .token-info { grid-template-columns: 1fr; gap: 2px 0; }
     .token-info dt { margin-top: 6px; }
     .token-info dd { margin-bottom: 8px; }
+}
+
+@media (max-width: 480px) {
+    .demo-banner { gap: 10px; padding: 10px 12px; }
+    .demo-banner-tag { padding: 4px 8px; font-size: 1rem; }
+    .demo-banner-text { font-size: 0.84rem; }
+    .demo-banner-text b { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,7 @@
+# This demo shows an invented university and should not appear in search results.
+# Crawling stays allowed on purpose: a crawler has to open a page to read its
+# "noindex" (meta tag and X-Robots-Tag header).
 User-agent: *
 Allow: /
-Disallow: /callback.html
-Disallow: /dashboard.html
 
 Sitemap: https://demo.fivucsas.com/sitemap.xml
