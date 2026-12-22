@@ -8,34 +8,41 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
 </style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marmara BYS — Öğrenci Paneli | FIVUCSAS Demo</title>
-    <meta name="description" content="FIVUCSAS ile doğrulanmış öğrenci paneli demosu. Biyometrik kimlik doğrulama sonrası Bilgi Yönetim Sistemi görünümü.">
-    <meta property="og:title" content="Marmara BYS Panel - FIVUCSAS Demo">
-    <meta property="og:description" content="FIVUCSAS ile doğrulanmış öğrenci paneli demosu.">
+    <title>DEMO: Örnek Üniversitesi (uydurma) | Öğrenci paneli</title>
+    <meta name="description" content="FIVUCSAS ile giriş yaptıktan sonra açılan örnek öğrenci paneli. Üniversite ve bütün veriler uydurmadır.">
+    <meta property="og:title" content="DEMO: Örnek Üniversitesi (uydurma) | Öğrenci paneli">
+    <meta property="og:description" content="FIVUCSAS ile giriş yaptıktan sonra açılan örnek öğrenci paneli. Üniversite ve bütün veriler uydurmadır.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://demo.fivucsas.com/dashboard.html">
     <meta property="og:site_name" content="FIVUCSAS">
     <meta property="og:image" content="https://fivucsas.com/og-image.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Marmara BYS Panel - FIVUCSAS Demo">
-    <meta name="twitter:description" content="FIVUCSAS ile doğrulanmış öğrenci paneli demosu.">
+    <meta name="twitter:title" content="DEMO: Örnek Üniversitesi (uydurma) | Öğrenci paneli">
+    <meta name="twitter:description" content="FIVUCSAS ile giriş yaptıktan sonra açılan örnek öğrenci paneli. Üniversite ve bütün veriler uydurmadır.">
     <meta name="twitter:image" content="https://fivucsas.com/og-image.png">
     <meta name="robots" content="noindex, nofollow">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261222">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23003D72'/><text x='16' y='22' text-anchor='middle' fill='%23ffffff' font-size='18' font-weight='900' font-family='Georgia,serif'>M</text></svg>">
-    <meta name="theme-color" content="#003D72">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="emblem.svg">
+    <meta name="theme-color" content="#0f766e">
 </head>
 <body>
+<!-- Demo banner: always visible, cannot be closed. Keep it identical on every page. -->
+<div class="demo-banner" role="note">
+    <svg class="demo-banner-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4.5M12 17.2v.01"/></svg>
+    <strong class="demo-banner-tag">DEMO</strong>
+    <p class="demo-banner-text"><span data-tr><b>Bu üniversite gerçek değil, uydurmadır.</b> Buraya gerçek öğrenci numaranızı veya şifrenizi yazmayın.</span><span data-en><b>This university is invented, it does not exist.</b> Do not type a real student number or password here.</span></p>
+</div>
+
 <!-- Navbar -->
 <nav class="navbar">
     <a href="dashboard.html" class="navbar-brand">
-        <div class="navbar-logo">M</div>
+        <img class="navbar-logo" src="emblem.svg" alt="" width="40" height="40">
         <div>
-            <div class="navbar-title">Marmara Üniversitesi</div>
-            <div class="navbar-subtitle"><span data-tr>Bilgi Yönetim Sistemi</span><span data-en>Information Management System</span></div>
+            <div class="navbar-title"><span data-tr>Örnek Üniversitesi</span><span data-en>Example University</span></div>
+            <div class="navbar-subtitle"><span data-tr>Öğrenci Portalı</span><span data-en>Student Portal</span></div>
         </div>
     </a>
     <div class="navbar-actions">
@@ -112,15 +119,15 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
             </div>
             <div class="card-body">
                 <div class="id-card">
-                    <div class="id-card-photo" id="id-initials">AY</div>
+                    <div class="id-card-photo" id="id-initials">ÖÖ</div>
                     <div class="id-card-fields">
                         <div>
                             <div class="id-field-label"><span data-tr>Ad Soyad</span><span data-en>Full Name</span></div>
-                            <div class="id-field-value" id="id-fullname">Ayşe Yılmaz</div>
+                            <div class="id-field-value" id="id-fullname"><span data-tr>Örnek Öğrenci</span><span data-en>Example Student</span></div>
                         </div>
                         <div>
                             <div class="id-field-label"><span data-tr>Öğrenci No</span><span data-en>Student No</span></div>
-                            <div class="id-field-value" id="student-number">f1234567890</div>
+                            <div class="id-field-value" id="student-number">DEMO-1234</div>
                         </div>
                         <div>
                             <div class="id-field-label"><span data-tr>Fakülte</span><span data-en>Faculty</span></div>
@@ -136,7 +143,7 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
                         </div>
                         <div>
                             <div class="id-field-label"><span data-tr>Danışman</span><span data-en>Advisor</span></div>
-                            <div class="id-field-value">Prof. Dr. M. Demir</div>
+                            <div class="id-field-value"><span data-tr>Örnek Danışman</span><span data-en>Example Advisor</span></div>
                         </div>
                         <div>
                             <div class="id-field-label"><span data-tr>Kayıt Durumu</span><span data-en>Enrollment Status</span></div>
@@ -191,31 +198,31 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>CSE4297</td>
+                                    <td>ORN401</td>
                                     <td><span data-tr>Bitirme Projesi II</span><span data-en>Graduation Project II</span></td>
                                     <td>8</td>
                                     <td><span class="grade-badge grade-none">&mdash;</span></td>
                                 </tr>
                                 <tr>
-                                    <td>CSE4040</td>
+                                    <td>ORN402</td>
                                     <td><span data-tr>Bulut Bilişim</span><span data-en>Cloud Computing</span></td>
                                     <td>6</td>
                                     <td><span class="grade-badge grade-none">&mdash;</span></td>
                                 </tr>
                                 <tr>
-                                    <td>CSE4056</td>
+                                    <td>ORN403</td>
                                     <td><span data-tr>Yazılım Kalite Güvencesi</span><span data-en>Software Quality Assurance</span></td>
                                     <td>5</td>
                                     <td><span class="grade-badge grade-none">&mdash;</span></td>
                                 </tr>
                                 <tr>
-                                    <td>CSE4074</td>
+                                    <td>ORN404</td>
                                     <td><span data-tr>Bilgisayar Ağları</span><span data-en>Computer Networks</span></td>
                                     <td>6</td>
                                     <td><span class="grade-badge grade-none">&mdash;</span></td>
                                 </tr>
                                 <tr>
-                                    <td>CSE4070</td>
+                                    <td>ORN405</td>
                                     <td><span data-tr>Dağıtık Sistemler</span><span data-en>Distributed Systems</span></td>
                                     <td>5</td>
                                     <td><span class="grade-badge grade-none">&mdash;</span></td>
@@ -235,15 +242,15 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
                     <div class="schedule-item">
                         <div class="schedule-time">09:00 - 10:50</div>
                         <div class="schedule-course">
-                            <div class="course-name">CSE4040 - <span data-tr>Bulut Bilişim</span><span data-en>Cloud Computing</span></div>
-                            <div class="course-room"><span data-tr>Göztepe Kampüsü &mdash; Müh. Fak. M3-204</span><span data-en>Göztepe Campus &mdash; Eng. Fac. M3-204</span></div>
+                            <div class="course-name">ORN402 - <span data-tr>Bulut Bilişim</span><span data-en>Cloud Computing</span></div>
+                            <div class="course-room"><span data-tr>Örnek Kampüs &mdash; A Blok 204</span><span data-en>Example Campus &mdash; Block A 204</span></div>
                         </div>
                     </div>
                     <div class="schedule-item">
                         <div class="schedule-time">11:00 - 12:50</div>
                         <div class="schedule-course">
-                            <div class="course-name">CSE4297 - <span data-tr>Bitirme Projesi II</span><span data-en>Graduation Project II</span></div>
-                            <div class="course-room"><span data-tr>Göztepe Kampüsü &mdash; Bilgisayar Lab. B-12</span><span data-en>Göztepe Campus &mdash; Computer Lab B-12</span></div>
+                            <div class="course-name">ORN401 - <span data-tr>Bitirme Projesi II</span><span data-en>Graduation Project II</span></div>
+                            <div class="course-room"><span data-tr>Örnek Kampüs &mdash; Bilgisayar Lab. 12</span><span data-en>Example Campus &mdash; Computer Lab 12</span></div>
                         </div>
                     </div>
                     <div class="schedule-item">
@@ -256,15 +263,15 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
                     <div class="schedule-item">
                         <div class="schedule-time">14:00 - 15:50</div>
                         <div class="schedule-course">
-                            <div class="course-name">CSE4074 - <span data-tr>Bilgisayar Ağları</span><span data-en>Computer Networks</span></div>
-                            <div class="course-room"><span data-tr>Göztepe Kampüsü &mdash; Müh. Fak. M3-301</span><span data-en>Göztepe Campus &mdash; Eng. Fac. M3-301</span></div>
+                            <div class="course-name">ORN404 - <span data-tr>Bilgisayar Ağları</span><span data-en>Computer Networks</span></div>
+                            <div class="course-room"><span data-tr>Örnek Kampüs &mdash; A Blok 301</span><span data-en>Example Campus &mdash; Block A 301</span></div>
                         </div>
                     </div>
                     <div class="schedule-item">
                         <div class="schedule-time">16:00 - 17:50</div>
                         <div class="schedule-course">
-                            <div class="course-name">CSE4070 - <span data-tr>Dağıtık Sistemler</span><span data-en>Distributed Systems</span></div>
-                            <div class="course-room"><span data-tr>Maltepe Yerleşkesi &mdash; D-Blok 108</span><span data-en>Maltepe Campus &mdash; Block D 108</span></div>
+                            <div class="course-name">ORN405 - <span data-tr>Dağıtık Sistemler</span><span data-en>Distributed Systems</span></div>
+                            <div class="course-room"><span data-tr>Örnek Kampüs &mdash; B Blok 108</span><span data-en>Example Campus &mdash; Block B 108</span></div>
                         </div>
                     </div>
                 </div>
@@ -302,7 +309,7 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13h8M8 17h6"/><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
                             <span data-tr>Transkript</span><span data-en>Transcript</span></button>
                         <button class="quick-action" onclick="return false;">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                             <span data-tr>Askerlik Belgesi</span><span data-en>Military Service Doc</span></button>
                         <button class="quick-action" onclick="return false;">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
@@ -372,7 +379,7 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
                                 <td>3.42</td>
                                 <td><span class="status-badge status-ok"><span class="status-dot"></span><span data-tr>Geçti</span><span data-en>Passed</span></span></td>
                             </tr>
-                            <tr style="font-weight: 600; background: var(--mu-navy-soft);">
+                            <tr style="font-weight: 600; background: var(--uni-soft);">
                                 <td>2025-2026 <span data-tr>Bahar (Güncel)</span><span data-en>Spring (Current)</span></td>
                                 <td>30</td>
                                 <td>&mdash;</td>
@@ -402,7 +409,7 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
                     <div class="schedule-time" style="min-width: 92px;">5 <span data-tr>Mayıs</span><span data-en>May</span></div>
                     <div class="schedule-course">
                         <div class="course-name"><span data-tr>Bitirme Projesi Poster Sunumları &mdash; Son Başvuru</span><span data-en>Graduation Project Poster Sessions &mdash; Final Deadline</span></div>
-                        <div class="course-room"><span data-tr>Öğrenci İşleri Daire Başkanlığı &mdash; Başvurular BYS üzerinden alınmaktadır.</span><span data-en>Registrar's Office &mdash; Applications via BYS.</span></div>
+                        <div class="course-room"><span data-tr>Öğrenci İşleri Daire Başkanlığı &mdash; Başvurular portal üzerinden alınmaktadır.</span><span data-en>Registrar's Office &mdash; Applications via the portal.</span></div>
                     </div>
                 </div>
                 <div class="schedule-item">
@@ -436,13 +443,6 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
 
     </main>
 </div>
-
-<!-- Demo chip — non-removable, unobtrusive corner pill -->
-<a class="demo-chip" href="https://fivucsas.com" target="_blank" rel="noopener" title="FIVUCSAS entegrasyon demosu">
-    <span class="demo-chip-dot"></span>
-    <span class="demo-chip-label">DEMO</span>
-    <span class="demo-chip-sub"><span data-tr>FIVUCSAS entegrasyonu</span><span data-en>FIVUCSAS integration</span></span>
-</a>
 
 <script>
 (function() {
@@ -485,14 +485,14 @@ html[data-lang="en"] [data-tr]{ display:none !important; }
         if (initEl && initials) initEl.textContent = initials.toLocaleUpperCase('tr-TR');
     }
 
-    // Generate a consistent student number ("f" + number convention) from the user ID
+    // Derive a stable, obviously invented student number from the user ID
     if (authData.userId) {
         var hash = 0;
         for (var i = 0; i < authData.userId.length; i++) {
             hash = ((hash << 5) - hash) + authData.userId.charCodeAt(i);
             hash |= 0;
         }
-        var studentNum = 'f' + String(Math.abs(hash) % 9000000000 + 1000000000);
+        var studentNum = 'DEMO-' + String(Math.abs(hash) % 9000 + 1000);
         document.getElementById('student-number').textContent = studentNum;
     }
 

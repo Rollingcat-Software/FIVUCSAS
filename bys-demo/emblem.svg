@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
+  <title>Örnek Üniversitesi (uydurma / invented)</title>
+  <rect width="64" height="64" rx="16" fill="#ffe3c2"/>
+  <path d="M30.5 29C25 23.5 17 22 9 23.500V47.500C17 46 25 47.500 30.500 53Z" fill="#0f766e"/>
+  <path d="M33.500 29C39 23.500 47 22 55 23.500V47.500C47 46 39 47.500 33.500 53Z" fill="#17a093"/>
+  <path d="M14 30.500C18.500 30 22.500 31 26 33.500M14 37C18.500 36.500 22.500 37.500 26 40M50 30.500C45.500 30 41.500 31 38 33.500M50 37C45.500 36.500 41.500 37.500 38 40" fill="none" stroke="#ffe3c2" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 7L34.350 12.760L40.560 13.220L35.800 17.240L37.290 23.280L32 20L26.710 23.280L28.200 17.240L23.440 13.220L29.650 12.760Z" fill="#e4572e"/>
+</svg>
