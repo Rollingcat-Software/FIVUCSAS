@@ -2,6 +2,31 @@
 
 All notable changes to the FIVUCSAS platform. Dates are in ISO 8601 format. See each submodule's own `CHANGELOG.md` for granular per-repo changes.
 
+## [2026-12-21] Static site deploys without git on the server
+
+- **Landing, links and BYS demo deploys:** `/opt/projects/fivucsas` is a plain copied
+  folder, not a clone, so `deploy-{landing,links,bys-demo}-hetzner.yml` no longer run
+  `git pull`. They call one shared workflow (`deploy-site-hetzner.yml`) that ships only
+  the files the image needs (`dist` for landing, Dockerfile, nginx.conf, .dockerignore,
+  docker-compose.prod.yml, site files) into a fresh `releases/<run-id>-<attempt>/` folder,
+  so a release never inherits old files (e.g. stale hashed assets in `dist/`).
+  `scripts/deploy-site-release.sh` (its own copy per site and release) takes a per-site
+  `flock`, verifies the upload, writes a unique release marker into the index page, builds
+  and starts with compose under a fixed project name (equal to today's directory default),
+  adds the server-local `docker-compose.prod.migrated.yml` via `-f` when present, and
+  health-checks the public URL through `127.0.0.1` for HTTP 200 and that marker.
+  `CURRENT` is moved to the new release only after the build and health check pass; a
+  failed start or health check rebuilds, restarts and health-checks the previous release,
+  signals roll back cleanly, and the three newest releases are kept (older ones pruned only
+  under the checked `releases/` path). Workflow concurrency no longer cancels a running
+  deploy, and inputs reach the SSH script through environment variables. The first deploy
+  snapshots the old root layout as a legacy release so even it can roll back.
+- **Tests and docs:** `deployer-tests.yml` runs actionlint, shellcheck and the script's
+  dry-run tests (`scripts/tests/`) with fake docker/curl covering the good case, build
+  failure, start failure rollback, health failure rollback, signal cancel, legacy first
+  run, two concurrent runs, and pruning; deploy docs (landing README, operations,
+  architecture, CLAUDE.md) updated.
+
 ## [2026-11-04] CI-gated pull deployer for production
 
 - **`infra/deployer/`**: a restart-always container on mordecai (runs as uid 1001:983,

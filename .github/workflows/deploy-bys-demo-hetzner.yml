@@ -1,44 +1,33 @@
 name: Deploy BYS Demo to Hetzner
 
-# demo.fivucsas.com — static BYS demo, now an nginx container on the Hetzner box
-# behind Traefik (auto Let's Encrypt TLS). Replaces Hostinger hosting (plan
-# cancelled 2026-06). No build step (pure static). VPS_* secrets already exist.
+# demo.fivucsas.com — static BYS demo, now an nginx container on the Hetzner
+# box behind Traefik (auto Let's Encrypt TLS). No build step (pure static).
+# The server folder is a plain copy, not a git clone; the shared deploy workflow
+# ships only the site files plus its nginx image files into a fresh release
+# folder and rolls back on failure.
 
 on:
   push:
     branches: [master, main]
     paths:
       - 'bys-demo/**'
+      - 'scripts/deploy-site-release.sh'
+      - '.github/workflows/deploy-site-hetzner.yml'
       - '.github/workflows/deploy-bys-demo-hetzner.yml'
   workflow_dispatch:
 
 concurrency:
   group: deploy-fivucsas-bys-demo
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
-    name: Deploy demo.fivucsas.com
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1
-        timeout-minutes: 8
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          command_timeout: 6m
-          script: |
-            set -e
-            cd /opt/projects/fivucsas
-            git pull origin master
-            cd bys-demo
-            docker compose -f docker-compose.prod.yml up -d --build
-            docker compose -f docker-compose.prod.yml ps
-            for n in $(seq 1 8); do
-              curl -skf -o /dev/null --resolve demo.fivucsas.com:443:127.0.0.1 https://demo.fivucsas.com/ \
-                && { echo "demo.fivucsas.com healthy"; break; }
-              echo "Traefik router not ready yet, retry $n/8..."; sleep 5
-              [ "$n" = 8 ] && { echo "health check FAILED"; exit 1; }
-            done
+    uses: ./.github/workflows/deploy-site-hetzner.yml
+    with:
+      site: bys-demo
+      project: bys-demo
+      domain: demo.fivucsas.com
+      files: bys-demo/Dockerfile,bys-demo/nginx.conf,bys-demo/.dockerignore,bys-demo/docker-compose.prod.yml,bys-demo/index.html,bys-demo/dashboard.html,bys-demo/callback.html,bys-demo/styles.css,bys-demo/robots.txt,bys-demo/sitemap.xml,bys-demo/.htaccess
+      index: index.html
+      requires: index.html
+    secrets: inherit
